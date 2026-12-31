@@ -447,7 +447,7 @@ catch (error) {
 #### ✅ Backend Configuration (.env)
 ```env
 SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_KEY=your-supabase-anon-key
+SUPABASE_KEY=your-supabase-service-role-key
 API_PORT=3000
 CORS_ORIGIN=http://localhost:5173
 ADMIN_USER_ID=admin

@@ -40,7 +40,7 @@ Create a `.env` file in the root directory:
 ```env
 # Supabase Configuration
 SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_KEY=your-supabase-anon-key
+SUPABASE_KEY=your-supabase-service-role-key
 
 # API Server Configuration
 API_PORT=3000
@@ -167,7 +167,7 @@ CORS_ORIGIN=http://localhost:5173
 
 Verify your Supabase credentials in `.env`:
 - `SUPABASE_URL` should be your project URL
-- `SUPABASE_KEY` should be your anon/public key
+- `SUPABASE_KEY` should be your secret/service_role key (server only)
 
 ## Support
 

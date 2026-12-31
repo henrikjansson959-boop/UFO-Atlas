@@ -171,7 +171,7 @@ The API implements comprehensive error handling:
 ```env
 # Required
 SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_KEY=your-supabase-anon-key
+SUPABASE_KEY=your-supabase-service-role-key
 
 # Optional (with defaults)
 API_PORT=3000
