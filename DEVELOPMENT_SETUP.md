@@ -160,16 +160,16 @@ PostgREST provides a RESTful API directly from the PostgreSQL schema, mimicking 
 - **Purpose**: Provides REST API that `@supabase/supabase-js` client expects
 - **Schema**: Exposes `public` schema
 - **Auth**: Uses JWT token (configured in docker-compose.yml)
-- **Database Role**: Uses `anon` role for API requests (created by migration 004)
+- **Database Role**: Uses `service_role` for API requests (created locally by migration 008)
 
 **Why PostgREST?**
 The application uses `@supabase/supabase-js` which requires an HTTP REST API endpoint, not a direct PostgreSQL connection. PostgREST provides this API layer locally.
 
 **Authentication Flow:**
-1. Supabase client sends JWT token with `"role":"anon"` in requests
-2. PostgREST validates the JWT and switches to the `anon` PostgreSQL role
-3. Database queries execute with `anon` role permissions
-4. Migration `004_create_anon_role.sql` creates this role with appropriate permissions
+1. Supabase client sends JWT token with `"role":"service_role"` in requests
+2. PostgREST validates the JWT and switches to the `service_role` PostgreSQL role
+3. Database queries execute with `service_role` permissions, which bypass RLS
+4. Migration `008_enable_rls_on_core_tables.sql` creates this role locally and closes the tables to `anon`
 
 ### Backend API
 
@@ -460,7 +460,7 @@ For production, the application connects to Supabase cloud instead of local Post
 1. Create Supabase project at https://supabase.com
 2. Update environment variables:
    - `SUPABASE_URL=https://your-project.supabase.co`
-   - `SUPABASE_KEY=your-anon-key`
+   - `SUPABASE_KEY=your-service-role-key` (server only, never in the website)
 3. Run migrations in Supabase dashboard or via CLI
 4. Deploy backend and frontend to your hosting platform
 

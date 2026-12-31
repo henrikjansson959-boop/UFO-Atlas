@@ -421,7 +421,7 @@ logsAPI.getSearchHistory(limit)
 ```env
 # Supabase Configuration
 SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_KEY=your-supabase-anon-key
+SUPABASE_KEY=your-supabase-service-role-key
 
 # API Server Configuration
 API_PORT=3000
